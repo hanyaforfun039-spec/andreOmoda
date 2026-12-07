@@ -7,6 +7,7 @@ import DealerMap from '../components/DealerMap.astro';
 import { site } from '../lib/site';
 import { getAllCars } from '../lib/cars';
 import { waLink, pesanPreOrder, pesanPenawaran } from '../lib/whatsapp';
+import { breadcrumbSchema } from '../lib/schema';
 
 const utama = getAllCars()[0];
 
@@ -48,12 +49,19 @@ const skema = {
       },
     }),
 };
+/* Remah di beranda. Halaman harga, GAW, dan tiap halaman model sudah punya;
+   beranda dan /tentang terlewat. Inilah yang membuat baris remah muncul di
+   hasil pencarian menggantikan URL mentah. */
+const remah = breadcrumbSchema([
+  { nama: site.seo.titleSuffix, url: new URL('/', Astro.site).href },
+  { nama: 'Lineup & Harga', url: new URL('/harga', Astro.site).href },
+]);
 ---
 <BaseLayout
   judul={site.seo.judulBeranda}
   judulUtuh
   deskripsi={site.seo.deskripsiBeranda}
-  skema={utama.hargaOtr != null ? [skema, faq] : [faq]}
+  skema={utama.hargaOtr != null ? [skema, faq, remah] : [faq, remah]}
   headerTransparan
   popup>
   <Hero

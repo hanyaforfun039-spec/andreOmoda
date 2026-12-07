@@ -2,6 +2,7 @@
   "brand": "OMODA | JAECOO Semarang",
   "dealerName": "OMODA JAECOO Sun Semarang",
   "salesName": "Andre",
+  "salesTitle": "Sales Consultant OMODA JAECOO",
   "whatsapp": "6285155117519",
   "phoneDisplay": "0851-5511-7519",
   "waDefault": "Halo, saya mau tanya tentang OMODA 04 EV di Semarang.",
@@ -20,6 +21,11 @@
     }
   ],
   "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.401737235811!2d110.38903647454146!3d-6.96184546816202!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e70f500523d9d1d%3A0x58749a72235a7df7!2sJAECOO%20SEMARANG!5e0!3m2!1sid!2sid!4v1785789875955!5m2!1sid!2sid",
+  "geo": {
+    "lat": -6.9618455,
+    "lng": 110.3890365
+  },
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=OMODA+JAECOO+Sun+Semarang+Madukoro",
   "social": {
     "instagram": "https://www.instagram.com/omodajaecoosemarangg",
     "tiktok": "https://www.tiktok.com/@jaecoosemarang"

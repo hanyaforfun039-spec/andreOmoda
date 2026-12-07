@@ -6,6 +6,7 @@
    ============================================================================ */
 import '../styles/global.css';
 import { site } from '../lib/site';
+import { autoDealerSchema, webSiteSchema } from '../lib/schema';
 import Header from '../components/Header.astro';
 import NavOverlay from '../components/NavOverlay.astro';
 import Footer from '../components/Footer.astro';
@@ -48,52 +49,20 @@ const judulPenuh = judulUtuh ? judul : `${judul} | ${site.seo.titleSuffix}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const gambarOg = new URL(ogImage, Astro.site).href;
 
-/* Data terstruktur yang berlaku di SELURUH halaman: identitas organisasi dan
-   situsnya. Skema khas halaman ditambahkan lewat prop `skema`. */
-/* AutoDealer, bukan Organization: tipe ini adalah turunan LocalBusiness,
-   sehingga mesin pencari membacanya sebagai bisnis fisik dengan alamat, jam
+/* Data terstruktur yang berlaku di SELURUH halaman: identitas bisnis dan
+   situsnya. Skema khas halaman ditambahkan lewat prop `skema`.
+
+   AutoDealer, bukan Organization: tipe ini turunan LocalBusiness, sehingga
+   mesin pencari membacanya sebagai bisnis fisik dengan alamat, koordinat, jam
    buka, dan wilayah layanan. `areaServed` itulah yang menghubungkan situs ini
-   dengan pencarian bernama kota di sekitarnya. */
+   dengan pencarian bernama kota di sekitarnya.
+
+   Isinya dibangun di src/lib/schema.ts. Sebelum dipindah ke sana, blok ini
+   mengirim priceRange: 'Rp' (placeholder), jam buka tanpa dayOfWeek sehingga
+   tidak ada yang bisa dibaca, dan tidak punya geo sama sekali. */
 const skemaGlobal = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'AutoDealer',
-    '@id': new URL('/#organisasi', Astro.site).href,
-    name: site.dealerName,
-    url: new URL('/', Astro.site).href,
-    logo: new URL('/logo-omoda-jaecoo.png', Astro.site).href,
-    image: new URL('/og-omoda-04.jpg', Astro.site).href,
-    telephone: '+' + site.whatsapp,
-    priceRange: 'Rp',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: site.address.street,
-      addressLocality: site.address.locality,
-      addressRegion: site.address.region,
-      postalCode: site.address.postalCode,
-      addressCountry: site.address.country,
-    },
-    areaServed: site.areaLayanan.map((k) => ({
-      '@type': 'City',
-      name: k.kota.replace(/\s*\(.*\)$/, ''),
-    })),
-    openingHoursSpecification: site.openingHours.map((j) => ({
-      '@type': 'OpeningHoursSpecification',
-      description: j.hari,
-      opens: j.buka,
-      closes: j.tutup,
-    })),
-    sameAs: Object.values(site.social).filter(Boolean),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': new URL('/#situs', Astro.site).href,
-    url: new URL('/', Astro.site).href,
-    name: site.brand,
-    inLanguage: 'id-ID',
-    publisher: { '@id': new URL('/#organisasi', Astro.site).href },
-  },
+  autoDealerSchema(site, Astro.site!.href),
+  webSiteSchema(site, Astro.site!.href),
 ];
 
 const semuaSkema = skema ? [...skemaGlobal, ...(Array.isArray(skema) ? skema : [skema])] : skemaGlobal;
@@ -134,11 +103,16 @@ const semuaSkema = skema ? [...skemaGlobal, ...(Array.isArray(skema) ? skema : [
     <meta name="twitter:description" content={deskripsi} />
     <meta name="twitter:image" content={gambarOg} />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Font judul di-host sendiri (lihat global.css). Hanya bobot 700 yang
+         di-preload: itu yang dipakai judul besar di paruh atas halaman, jadi
+         itu satu-satunya yang ikut menentukan LCP. Mem-preload keempatnya
+         justru memperebutkan bandwidth dengan gambar hero. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/chakra-petch-700-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(semuaSkema)} />

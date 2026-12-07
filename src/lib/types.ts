@@ -62,6 +62,13 @@ export interface SiteConfig {
   };
   openingHours: { hari: string; buka: string; tutup: string }[];
   mapEmbed: string;
+  /** Koordinat showroom. Entitas AutoDealer tanpa geo kehilangan salah satu
+      sinyal paling langsung untuk pencarian "dekat saya" dan peta. */
+  geo?: { lat: number; lng: number };
+  /** Tautan Google Maps (hasMap), beda dari mapEmbed yang untuk iframe. */
+  mapUrl?: string;
+  /** Jabatan konsultan, dipakai Person.jobTitle. */
+  salesTitle?: string;
   social: { instagram?: string; tiktok?: string; facebook?: string };
   /** Kota yang dilayani. Tiap entri WAJIB punya catatan yang berbeda — daftar
       nama kota tanpa isi terbaca sebagai penjejalan kata kunci oleh mesin

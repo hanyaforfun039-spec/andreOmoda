@@ -1,3 +1,47 @@
+/* =============================================================================
+   FONT JUDUL — DI-HOST SENDIRI, dan itu disengaja.
+
+   Sebelumnya Chakra Petch dimuat lewat <link> ke fonts.googleapis.com. Itu
+   berarti sebelum teks apa pun bisa dirender, browser harus: resolve DNS
+   fonts.googleapis.com, TLS handshake, unduh CSS-nya, lalu BARU tahu harus
+   mengambil woff2 dari host KEDUA (fonts.gstatic.com) dengan DNS dan TLS
+   sendiri lagi. Dua perjalanan berantai sebelum huruf pertama muncul, dan
+   stylesheet eksternal memblokir render.
+
+   Empat berkas di bawah ini subset latin, total sekitar 40 KB, disajikan
+   dari domain yang sama dengan halamannya — satu koneksi yang sudah terbuka.
+
+   Chakra Petch berlisensi SIL Open Font License 1.1, yang mengizinkan
+   hosting sendiri.                                                          */
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/chakra-petch-500-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/chakra-petch-600-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/chakra-petch-700-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Chakra Petch';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/chakra-petch-700italic-latin.woff2') format('woff2');
+}
+
 
 /* ============================================================
    1. TOKEN

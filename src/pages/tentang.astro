@@ -11,6 +11,7 @@ import DealerMap from '../components/DealerMap.astro';
 import { site } from '../lib/site';
 import { getAllCars } from '../lib/cars';
 import { waLink, pesanPenawaran, pesanTestDrive } from '../lib/whatsapp';
+import { personSchema, breadcrumbSchema } from '../lib/schema';
 
 const a = site.address;
 const utama = getAllCars()[0];
@@ -32,39 +33,30 @@ const layanan = [
 
 const deskripsi = site.seo.deskripsiTentang;
 
-/* Halaman ini kini menjadi satu-satunya sumber data dealer, jadi skema
-   AutoDealer dipasang di sini. */
-const skema = {
-  '@context': 'https://schema.org',
-  '@type': 'AutoDealer',
-  '@id': new URL('/tentang#dealer', Astro.site).href,
-  name: site.dealerName,
-  description: deskripsi,
-  url: new URL('/tentang', Astro.site).href,
-  telephone: '+' + site.whatsapp,
-  image: new URL('/og-omoda-04.jpg', Astro.site).href,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: a.street,
-    addressLocality: a.locality,
-    addressRegion: a.region,
-    postalCode: a.postalCode,
-    addressCountry: a.country,
-  },
-  geo: { '@type': 'GeoCoordinates', latitude: -6.9618455, longitude: 110.3890365 },
-  openingHoursSpecification: site.openingHours.map((j) => ({
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-    opens: j.buka,
-    closes: j.tutup,
-  })),
-  areaServed: [
-    ...site.areaLayanan.map((k) => ({ '@type': 'City', name: k.kota })),
-    { '@type': 'AdministrativeArea', name: 'Jawa Tengah' },
-  ],
-  brand: { '@type': 'Brand', name: 'OMODA' },
-  sameAs: Object.values(site.social).filter(Boolean),
-};
+/* TIDAK ADA AutoDealer KEDUA DI SINI, dan itu disengaja.
+
+   Halaman ini dulu mendeklarasikan AutoDealer-nya sendiri dengan
+   @id "/tentang#dealer", sementara BaseLayout sudah memasang AutoDealer
+   "/#organisasi" di SEMUA halaman — halaman ini termasuk. Dua @id berbeda
+   untuk satu showroom yang sama berarti mesin pencari melihat dua bisnis,
+   dan sinyal yang mestinya menumpuk di satu entitas terbelah dua. Itu
+   kebalikan dari yang dibutuhkan halaman yang ingin naik peringkat.
+
+   Nilainya juga mulai menyimpang: koordinat di sini ditulis mati, dan
+   dayOfWeek-nya dipaksa Senin-Sabtu tanpa melihat site.openingHours — jadi
+   mengubah jam buka di site.json tidak berpengaruh apa pun di sini.
+
+   Yang dipasang sebagai gantinya adalah hal yang BELUM ada di mana pun:
+   Person untuk konsultannya, terhubung ke entitas dealer lewat worksFor.
+   Halaman ini bercerita tentang orang tertentu tetapi tidak pernah
+   mengatakannya dalam data terstruktur. */
+const skema = [
+  { '@context': 'https://schema.org', ...personSchema(site, Astro.site!.href) },
+  breadcrumbSchema([
+    { nama: site.seo.titleSuffix, url: new URL('/', Astro.site).href },
+    { nama: 'Tentang & Area Layanan', url: new URL('/tentang', Astro.site).href },
+  ]),
+];
 ---
 
 <BaseLayout judul="Tentang Kami & Area Layanan" deskripsi={deskripsi} skema={skema}>
