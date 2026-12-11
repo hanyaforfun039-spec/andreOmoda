@@ -116,6 +116,35 @@ const semuaSkema = skema ? [...skemaGlobal, ...(Array.isArray(skema) ? skema : [
     />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(semuaSkema)} />
+
+    {
+      /* Google tag (Google Ads). Terbit hanya kalau site.json punya
+         googleAdsId -- tanpa penjaga ini, menyalin folder ini untuk sales lain
+         akan membuat klik di situs mereka terhitung sebagai konversi Andre.
+
+         is:inline WAJIB di sini, bukan pilihan gaya. Tanpanya Astro
+         mem-bundle skripnya sebagai modul, sehingga `function gtag()` terkurung
+         di lingkup modul dan tidak lagi jadi fungsi global -- dan setiap
+         potongan pelacak konversi dari Google Ads memanggil gtag() sebagai
+         global. Tag-nya akan terpasang tapi tidak satu pun konversi terkirim.
+
+         gtag('config', ...) ADALAH TAMBAHAN DARI POTONGAN ASLINYA. Potongan
+         yang diberikan hanya memuat gtag('js', new Date()), yang cuma mencatat
+         waktu muat; tanpa perintah config, tag tidak terhubung ke akun Ads
+         mana pun dan tidak mengirim apa pun -- termasuk page view. Menurut
+         dokumentasi Google Ads baris ini wajib ada di setiap pemasangan,
+         persis di atas </script>. */
+      site.googleAdsId && (
+        <Fragment>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAdsId}`} />
+          <script is:inline set:html={`
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '${site.googleAdsId}');`} />
+        </Fragment>
+      )
+    }
   </head>
 
   <body>

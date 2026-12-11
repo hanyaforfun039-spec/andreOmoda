@@ -69,6 +69,11 @@ export interface SiteConfig {
   mapUrl?: string;
   /** Jabatan konsultan, dipakai Person.jobTitle. */
   salesTitle?: string;
+  /** ID Google tag untuk Google Ads ("AW-..."). Per situs, BUKAN di kode:
+      tiap sales punya akun Ads sendiri, dan satu ID yang ditulis di template
+      bersama akan membuat klik di situs orang lain terhitung sebagai
+      konversinya. Kalau kosong, tag-nya tidak ikut terbit sama sekali. */
+  googleAdsId?: string;
   social: { instagram?: string; tiktok?: string; facebook?: string };
   /** Kota yang dilayani. Tiap entri WAJIB punya catatan yang berbeda — daftar
       nama kota tanpa isi terbaca sebagai penjejalan kata kunci oleh mesin
