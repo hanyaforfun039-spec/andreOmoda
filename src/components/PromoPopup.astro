@@ -9,7 +9,7 @@ const p = site.promoPopup;
 {p.aktif && (
   <div class="pop" id="pop" hidden>
     <div class="pop__veil" data-pop-close aria-hidden="true"></div>
-    <div class="pop__box" role="dialog" aria-modal="true" aria-label="Penawaran pre-order OMODA 04 EV">
+    <div class="pop__box" role="dialog" aria-modal="true" aria-label="Penawaran pre-order OMODA O4 EV">
       <button class="pop__close" type="button" data-pop-close aria-label="Tutup penawaran">&times;</button>
       <img class="pop__img" src={p.gambar} alt={p.alt} width={p.lebar} height={p.tinggi} decoding="async" />
       <a class="pop__cta" href={waLink(p.ctaPesan)} target="_blank" rel="noopener">{p.ctaLabel}</a>
