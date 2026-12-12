@@ -6,7 +6,7 @@
   "googleAdsId": "AW-18314767340",
   "whatsapp": "6285155117519",
   "phoneDisplay": "0851-5511-7519",
-  "waDefault": "Halo, saya mau tanya tentang OMODA O4 EV di Semarang.",
+  "waDefault": "Halo Andre, saya mau tanya OMODA O4 EV — varian 400 km atau 600 km, harga OTR, dan proses pre-order-nya.",
   "address": {
     "street": "Jl. Madukoro Raya No. 4-5, Tawangsari, Kec. Semarang Barat",
     "locality": "Semarang",
@@ -44,19 +44,19 @@
   },
   "promoPopup": {
     "aktif": true,
-    "gambar": "/gaw-2026-semarang.webp",
+    "gambar": "/omoda-o4-harga.webp",
     "lebar": 1000,
-    "tinggi": 1415,
-    "alt": "Poster GAIKINDO Auto Week 2026 OMODA JAECOO Sun Semarang. 23 Mall Semarang, 25-29 November 2026. Bonus: free body kit J5 EV Premium senilai 20 juta, free physical button 2 juta, harga khusus wall charge 3in1, dan free subwoofer 3 juta.",
-    "ctaLabel": "Tanya Promo GAW",
-    "ctaPesan": "Halo, saya mau tanya promo GAIKINDO Auto Week 2026 di 23 Mall Semarang. Boleh dibantu infonya?"
+    "tinggi": 1328,
+    "alt": "Poster harga resmi OMODA O4 EV dari Sun Motor Group. Varian jangkauan 400 km Rp 344.900.000 dan varian 600 km Rp 374.900.000. Pre-order dibuka, dengan bonus free V2L, free portable charger, free OTA AI upgrade, satu tahun free internet data, dan satu tahun free ioV. Hubungi Andre di 0851-5511-7519.",
+    "ctaLabel": "Pre-Order OMODA O4 EV",
+    "ctaPesan": "Halo Andre, saya mau pre-order OMODA O4 EV. Boleh dibantu info varian 400 km dan 600 km, beda harganya, serta bonus pre-order-nya?"
   },
   "floatingPromo": {
     "aktif": true,
-    "gambar": "/gaw-2026-semarang.webp",
-    "alt": "Poster GAIKINDO Auto Week 2026 OMODA JAECOO Sun Semarang. 23 Mall Semarang, 25-29 November 2026. Bonus: free body kit J5 EV Premium senilai 20 juta, free physical button 2 juta, harga khusus wall charge 3in1, dan free subwoofer 3 juta.",
-    "ctaLabel": "Promo GAW 2026",
-    "ctaPesan": "Halo, saya mau tanya promo GAIKINDO Auto Week 2026 di 23 Mall Semarang. Boleh dibantu infonya?"
+    "gambar": "/omoda-o4-harga.webp",
+    "alt": "Poster harga resmi OMODA O4 EV dari Sun Motor Group. Varian jangkauan 400 km Rp 344.900.000 dan varian 600 km Rp 374.900.000. Pre-order dibuka, dengan bonus free V2L, free portable charger, free OTA AI upgrade, satu tahun free internet data, dan satu tahun free ioV. Hubungi Andre di 0851-5511-7519.",
+    "ctaLabel": "Harga OMODA O4 EV",
+    "ctaPesan": "Halo Andre, saya mau pre-order OMODA O4 EV. Boleh dibantu info varian 400 km dan 600 km, beda harganya, serta bonus pre-order-nya?"
   },
   "areaLayanan": [
     {
